@@ -64,6 +64,9 @@ token = "your-token"
 # limit = 0
 ```
 
+A key the file does not know — a typo, say — is an error that names it, not a
+setting silently ignored.
+
 **Priority order (highest first):** CLI flags → environment variables → config file
 
 ### Windows: Config File Security
