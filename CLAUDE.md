@@ -44,6 +44,7 @@ Priority: CLI flags > env vars (`SPLUNK_HOST`, `SPLUNK_TOKEN`, etc.) > config fi
 ```
 make test              # go test ./...  (unit tests only)
 make check             # vet + lint + test + build (full quality gate)
+make vuln              # govulncheck over the build; `make package` runs it first and stops on a finding
 make integration-test  # start Splunk container, run integration tests
 make splunk-down       # stop and remove the Splunk test container
 ```
