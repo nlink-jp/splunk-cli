@@ -21,10 +21,10 @@ import (
 )
 
 const (
-	defaultHTTPTimeout  = 30 * time.Second
-	defaultOwner        = "nobody"
-	pollInterval        = 2 * time.Second
-	maxResultsPerPage   = 50_000
+	defaultHTTPTimeout = 30 * time.Second
+	defaultOwner       = "nobody"
+	pollInterval       = 2 * time.Second
+	maxResultsPerPage  = 50_000
 )
 
 // Client is a Splunk REST API client.
