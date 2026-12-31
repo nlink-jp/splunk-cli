@@ -1,6 +1,6 @@
 module github.com/nlink-jp/splunk-cli
 
-go 1.24.5
+go 1.27.5
 
 require (
 	github.com/nlink-jp/toml v0.1.1
