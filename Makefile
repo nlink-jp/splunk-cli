@@ -18,7 +18,7 @@ PLATFORMS := darwin/arm64 linux/amd64 linux/arm64 windows/amd64
         splunk-up splunk-down integration-test
 
 build: _dist
-	go build $(LDFLAGS) -o dist/$(BINARY) $(CMD)
+	go build -trimpath $(LDFLAGS) -o dist/$(BINARY) $(CMD)
 	@scripts/codesign-darwin.sh dist/$(BINARY) "$(CODESIGN_IDENTITY)"
 
 test:
@@ -35,7 +35,7 @@ check: vet lint test build
 build-all: _dist
 	@for p in $(PLATFORMS); do os=$${p%/*}; arch=$${p#*/}; \
 		ext=""; [ "$$os" = windows ] && ext=".exe"; \
-		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build $(LDFLAGS) -o dist/$(BINARY)-$$os-$$arch$$ext $(CMD) ; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build -trimpath $(LDFLAGS) -o dist/$(BINARY)-$$os-$$arch$$ext $(CMD) ; \
 	done
 	@scripts/codesign-darwin.sh dist/$(BINARY)-darwin-arm64 "$(CODESIGN_IDENTITY)" "$(BINARY)"
 
@@ -115,6 +115,7 @@ verify-release:
 		if [ "$$got" != "$$want" ]; then \
 			echo "verify-release: FAIL — $$f holds $$got; expected $$want"; exit 1; fi; \
 	done
+	@scripts/verify-build-paths.py "dist" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION), notarized, unpacks, runs, reports its version, clean linux archives)"
 
 _dist:

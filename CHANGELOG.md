@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   build alone, so an advisory in a Linux- or Windows-only package could not
   stop a release.
 
+### Fixed
+
+- Release archives no longer contain the absolute paths of the machine that built
+  them (`go build -trimpath`), and `make verify-release` refuses an
+  archive that does.
+
 ## [3.0.0] - 2026-11-04
 
 ### Changed
